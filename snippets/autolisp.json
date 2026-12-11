@@ -1,0 +1,173 @@
+{
+  "AutoLISP command": {
+    "prefix": "defun-c",
+    "body": [
+      ";; ${1:Short description of the command}",
+      "(defun c:${2:MYCOMMAND} ( / ${3:local1 local2})",
+      "  (setq ${3:local1} nil)",
+      "  ${0:;; TODO: implement}",
+      "  (princ)",
+      ")",
+      ""
+    ],
+    "description": "Define a new AutoCAD command with local variables"
+  },
+  "AutoLISP function": {
+    "prefix": "defun",
+    "body": [
+      "(defun ${1:name} (${2:arguments} / ${3:locals})",
+      "  ${0:;; TODO}",
+      ")"
+    ],
+    "description": "Define a helper function"
+  },
+  "Defun with error handler": {
+    "prefix": "defun-err",
+    "body": [
+      "(defun c:${1:MYCOMMAND} ( / *error* old-osmode ${2:locals})",
+      "  (defun *error* (msg)",
+      "    (if old-osmode (setvar \"OSMODE\" old-osmode))",
+      "    (if msg (princ (strcat \"\\nError: \" msg)))",
+      "    (princ)",
+      "  )",
+      "  (setq old-osmode (getvar \"OSMODE\"))",
+      "  (setvar \"OSMODE\" 0)",
+      "  ${0:;; TODO}",
+      "  (setvar \"OSMODE\" old-osmode)",
+      "  (princ)",
+      ")",
+      ""
+    ],
+    "description": "Command skeleton that restores system variables on error"
+  },
+  "Selection set loop": {
+    "prefix": "ssloop",
+    "body": [
+      "(setq ${1:ss} (ssget \"_X\" '((0 . \"${2:LINE}\") (8 . \"${3:*}\"))))",
+      "(if ${1:ss}",
+      "  (progn",
+      "    (setq ${4:i} 0)",
+      "    (repeat (sslength ${1:ss})",
+      "      (setq ${5:ent} (ssname ${1:ss} ${4:i}))",
+      "      ${0:;; process entity}",
+      "      (setq ${4:i} (1+ ${4:i}))",
+      "    )",
+      "  )",
+      ")"
+    ],
+    "description": "Iterate over a filtered selection set"
+  },
+  "Point prompt": {
+    "prefix": "getpoint",
+    "body": [
+      "(setq ${1:p} (getpoint \"\\n${2:Pick a point}: \"))",
+      "(if ${1:p}",
+      "  (progn ${0:;; use ${1:p}})",
+      ")"
+    ],
+    "description": "Prompt for a point with a nil check"
+  },
+  "Command call": {
+    "prefix": "command",
+    "body": [
+      "(command \"${1:_.LINE}\" \"${2:0,0}\" \"${3:100,100}\" \"\")"
+    ],
+    "description": "Call an AutoCAD command with arguments"
+  },
+  "System variable guard": {
+    "prefix": "savevar",
+    "body": [
+      "(setq ${1:old-osmode} (getvar \"${2:OSMODE}\"))",
+      "(setvar \"${2:OSMODE}\" ${3:0})",
+      "${0:;; ... work ...}",
+      "(setvar \"${2:OSMODE}\" ${1:old-osmode})"
+    ],
+    "description": "Save and restore a system variable"
+  },
+  "Dotted pair access": {
+    "prefix": "assoc",
+    "body": [
+      "(cdr (assoc ${1:8} (entget ${2:ent})))"
+    ],
+    "description": "Read a DXF group value from an entity"
+  },
+  "Entity modify": {
+    "prefix": "entmod",
+    "body": [
+      "(setq ${1:el} (entget ${2:ent}))",
+      "(setq ${1:el} (subst (cons ${3:8} \"${4:NEWLAYER}\") (assoc ${3:8} ${1:el}) ${1:el}))",
+      "(entmod ${1:el})"
+    ],
+    "description": "Change a property of an entity via entmod"
+  },
+  "condition / cond": {
+    "prefix": "cond",
+    "body": [
+      "(cond",
+      "  ((${1:test1}) ${2:result1})",
+      "  ((${3:test2}) ${4:result2})",
+      "  (T ${0:default})",
+      ")"
+    ],
+    "description": "Multi-branch conditional"
+  },
+  "foreach": {
+    "prefix": "foreach",
+    "body": [
+      "(foreach ${1:item} ${2:list}",
+      "  ${0:;; TODO}",
+      ")"
+    ],
+    "description": "Loop over a list"
+  },
+  "mapcar": {
+    "prefix": "mapcar",
+    "body": [
+      "(mapcar '(lambda (${1:x}) ${2:expression}) ${3:list})"
+    ],
+    "description": "Apply a lambda to every element of a list"
+  },
+  "Lambda": {
+    "prefix": "lambda",
+    "body": [
+      "(lambda (${1:arguments} / ${2:locals}) ${0:expression})"
+    ],
+    "description": "Anonymous function"
+  },
+  "File write": {
+    "prefix": "filewrite",
+    "body": [
+      "(setq ${1:f} (open ${2:\"C:/temp/out.txt\"} \"w\"))",
+      "(if ${1:f}",
+      "  (progn",
+      "    (write-line ${3:line} ${1:f})",
+      "    (close ${1:f})",
+      "  )",
+      "  (princ \"\\nCannot open file.\")",
+      ")"
+    ],
+    "description": "Write a line to a file with error handling"
+  },
+  "DCL dialog block": {
+    "prefix": "dcl-dialog",
+    "body": [
+      "${1:name} : dialog {",
+      "  label = \"${2:Title}\";",
+      "  : column {",
+      "    ${0}",
+      "  }",
+      "  ok_cancel;",
+      "}"
+    ],
+    "description": "DCL dialog skeleton"
+  },
+  "VLA object": {
+    "prefix": "vla",
+    "body": [
+      "(vl-load-com)",
+      "(setq ${1:obj} (vlax-ename->vla-object ${2:ent}))",
+      "${0:;; (vla-get-Layer ${1:obj})}"
+    ],
+    "description": "Convert an entity to a VLA object"
+  }
+}

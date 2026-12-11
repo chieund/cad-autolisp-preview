@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="CAD &amp; AutoLISP Preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1520"/>
+      <stop offset="0.55" stop-color="#102437"/>
+      <stop offset="1" stop-color="#0d3346"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.18" r="0.9">
+      <stop offset="0" stop-color="#38c9ff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#38c9ff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="round">
+      <rect x="0" y="0" width="512" height="512" rx="112" ry="112"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#glow)"/>
+
+    <!-- blueprint grid -->
+    <g stroke="#5cc8ff" stroke-width="1.5" opacity="0.16">
+      <path d="M64 0V512 M128 0V512 M192 0V512 M256 0V512 M320 0V512 M384 0V512 M448 0V512"/>
+      <path d="M0 64H512 M0 128H512 M0 192H512 M0 256H512 M0 320H512 M0 384H512 M0 448H512"/>
+    </g>
+
+    <!-- AutoLISP parentheses -->
+    <g fill="none" stroke="#ffc24d" stroke-width="16" stroke-linecap="round" opacity="0.9">
+      <path d="M118 118 Q74 256 118 394"/>
+      <path d="M394 118 Q438 256 394 394"/>
+    </g>
+
+    <!-- floor plan -->
+    <g fill="none" stroke="#e8f4ff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+      <!-- outer walls -->
+      <rect x="170" y="176" width="172" height="152"/>
+      <!-- interior walls -->
+      <path d="M276 176 V252 M276 292 V328"/>
+      <path d="M276 272 H342"/>
+      <!-- door leaf and swing -->
+      <path d="M216 328 V286" stroke="#57e0c8"/>
+      <path d="M216 286 A42 42 0 0 1 258 328" stroke="#57e0c8"/>
+      <!-- window -->
+      <path d="M196 176 H238" stroke="#57e0c8"/>
+    </g>
+
+    <!-- columns -->
+    <g fill="#ff6b5e">
+      <rect x="180" y="186" width="16" height="16"/>
+      <rect x="316" y="186" width="16" height="16"/>
+      <rect x="180" y="298" width="16" height="16"/>
+      <rect x="316" y="298" width="16" height="16"/>
+    </g>
+
+    <!-- dimension -->
+    <g stroke="#7fe9a0" stroke-width="4">
+      <path d="M170 372 H342"/>
+      <path d="M170 362 V382 M342 362 V382"/>
+    </g>
+    <text x="256" y="412" text-anchor="middle" font-family="Consolas, monospace" font-size="26" fill="#7fe9a0">6000</text>
+
+    <!-- panel border -->
+    <rect x="3" y="3" width="506" height="506" rx="109" ry="109" fill="none"
+          stroke="#ffffff" stroke-opacity="0.10" stroke-width="6"/>
+  </g>
+</svg>

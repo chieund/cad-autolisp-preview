@@ -1,0 +1,168 @@
+{
+  "name": "cad-autolisp-preview",
+  "displayName": "CAD & AutoLISP Preview",
+  "description": "Preview DXF drawings (layers, blocks, entities) and work with AutoLISP: syntax highlighting, function outline, hover docs, snippets and diagnostics. 100% offline.",
+  "version": "0.1.0",
+  "publisher": "bumkom",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chieund/cad-autolisp-preview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chieund/cad-autolisp-preview/issues"
+  },
+  "homepage": "https://github.com/chieund/cad-autolisp-preview#readme",
+  "galleryBanner": {
+    "color": "#1b2430",
+    "theme": "dark"
+  },
+  "markdown": "github",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "cad",
+    "dxf",
+    "dwg",
+    "autocad",
+    "autolisp",
+    "lisp",
+    "drawing",
+    "blueprint",
+    "layer",
+    "block",
+    "floor plan",
+    "structure",
+    "construction",
+    "bim",
+    "vn-2000"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCustomEditor:cad.preview",
+    "onCommand:cad.preview.open",
+    "onCommand:cad.preview.openToSide",
+    "onLanguage:autolisp",
+    "onLanguage:dcl"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "autolisp",
+        "aliases": [
+          "AutoLISP",
+          "LISP"
+        ],
+        "extensions": [
+          ".lsp",
+          ".mnl"
+        ],
+        "configuration": "./language/autolisp-language-configuration.json"
+      },
+      {
+        "id": "dcl",
+        "aliases": [
+          "DCL",
+          "AutoCAD Dialog"
+        ],
+        "extensions": [
+          ".dcl"
+        ],
+        "configuration": "./language/dcl-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "autolisp",
+        "scopeName": "source.autolisp",
+        "path": "./syntaxes/autolisp.tmLanguage.json"
+      },
+      {
+        "language": "dcl",
+        "scopeName": "source.dcl",
+        "path": "./syntaxes/dcl.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "autolisp",
+        "path": "./snippets/autolisp.json"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "cad.preview",
+        "displayName": "CAD Drawing Preview (DXF)",
+        "selector": [
+          {
+            "filenamePattern": "*.dxf"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "cad.preview.open",
+        "title": "CAD: Open Drawing Preview",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "cad.preview.openToSide",
+        "title": "CAD: Open Drawing Preview to the Side"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "cad.preview.open",
+          "when": "resourceExtname == .dxf",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CAD & AutoLISP Preview",
+      "properties": {
+        "cad.preview.showGrid": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the coordinate grid in the drawing preview."
+        },
+        "cad.preview.maxFileSizeMB": {
+          "type": "number",
+          "default": 25,
+          "description": "Refuse to preview DXF files larger than this size (MB)."
+        },
+        "autolisp.diagnostics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Report unbalanced parentheses and unterminated strings in AutoLISP files."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production",
+    "typecheck": "tsc --noEmit",
+    "sample": "node scripts/make-sample.js",
+    "vsix": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.7.0"
+  }
+}

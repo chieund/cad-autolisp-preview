@@ -1,0 +1,396 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--vscode-font-family, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 0;
+}
+
+/* ------------------------------------------------------------------ Toolbar */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+  background: var(--vscode-sideBar-background, var(--vscode-editor-background));
+  flex: 0 0 auto;
+}
+
+.brand {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.file-title {
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-subtitle {
+  font-size: 11px;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.tool-btn {
+  border: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+  background: var(--vscode-button-secondaryBackground, transparent);
+  color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.tool-btn:hover {
+  background: var(--vscode-button-secondaryHoverBackground, rgba(128, 128, 128, 0.15));
+}
+
+.tool-btn.active {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+/* ----------------------------------------------------------------- Workspace */
+
+.workspace {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.sidebar {
+  width: 300px;
+  flex: 0 0 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+  background: var(--vscode-sideBar-background, var(--vscode-editor-background));
+  padding-bottom: 12px;
+}
+
+#app.sidebar-hidden .sidebar {
+  display: none;
+}
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--vscode-editor-background);
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+}
+
+.view-2d canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.view-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.view-empty[hidden] {
+  display: none;
+}
+
+.error-overlay {
+  position: absolute;
+  inset: 20px;
+  z-index: 10;
+  overflow: auto;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--vscode-inputValidation-errorBorder, #be1100);
+  background: var(--vscode-inputValidation-errorBackground, rgba(90, 29, 29, 0.95));
+  color: var(--vscode-inputValidation-errorForeground, #f5d6d6);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.error-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.error-message {
+  margin: 0;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------------------------------------------------------------- Statusbar */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 24px;
+  flex: 0 0 auto;
+  padding: 0 10px;
+  font-size: 11px;
+  border-top: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+  background: var(--vscode-statusBar-background, var(--vscode-sideBar-background));
+  color: var(--vscode-statusBar-foreground, var(--vscode-foreground));
+}
+
+.status-left,
+.status-right {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-right {
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------- Tree */
+
+.tree-header {
+  padding: 10px 10px 8px;
+  border-bottom: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.25));
+}
+
+.tree-file {
+  font-weight: 600;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--vscode-textLink-foreground);
+  font-size: 11px;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.tree-warning {
+  margin: 8px 10px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  background: var(--vscode-inputValidation-warningBackground, rgba(90, 70, 20, 0.4));
+  border: 1px solid var(--vscode-inputValidation-warningBorder, rgba(200, 160, 60, 0.6));
+}
+
+.tree-section {
+  border-bottom: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.15));
+}
+
+.tree-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  font-size: 12px;
+  list-style: none;
+}
+
+.tree-summary::-webkit-details-marker,
+.tree-summary::marker {
+  display: none;
+  content: '';
+}
+
+.tree-summary::before {
+  content: '▸';
+  font-size: 10px;
+  opacity: 0.6;
+  width: 10px;
+}
+
+.tree-section[open] > .tree-summary::before {
+  content: '▾';
+}
+
+.tree-title {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-count {
+  font-weight: 400;
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.tree-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: inline-block;
+}
+
+.tree-body {
+  padding: 0 6px 6px 6px;
+}
+
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 3px 6px 3px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--vscode-foreground);
+}
+
+.tree-item:hover {
+  background: var(--vscode-list-hoverBackground, rgba(128, 128, 128, 0.15));
+}
+
+.tree-text {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-meta {
+  flex: 0 0 auto;
+  font-size: 10px;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+.tree-more {
+  padding: 4px 12px;
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.info-row {
+  display: flex;
+  gap: 8px;
+  padding: 2px 12px;
+  font-size: 11px;
+}
+
+.info-label {
+  flex: 0 0 84px;
+  opacity: 0.65;
+}
+
+.info-value {
+  flex: 1 1 auto;
+  word-break: break-word;
+}
+
+/* ------------------------------------------------------------------- Layers */
+
+.layer-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 2px 10px;
+  border-radius: 3px;
+}
+
+.layer-row:hover {
+  background: var(--vscode-list-hoverBackground, rgba(128, 128, 128, 0.15));
+}
+
+.layer-check {
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--vscode-button-background);
+}
+
+.layer-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+}
+
+.layer-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.layer-name:hover {
+  color: var(--vscode-textLink-foreground);
+}

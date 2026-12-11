@@ -1,0 +1,72 @@
+{
+  "name": "DCL",
+  "scopeName": "source.dcl",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#widget" },
+    { "include": "#attributes" },
+    { "include": "#keywords" },
+    { "include": "#symbols" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "match": "//.*$", "name": "comment.line.double-slash.dcl" },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.dcl"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.dcl" } },
+          "end": "\"",
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.dcl" } },
+          "name": "string.quoted.double.dcl",
+          "patterns": [{ "match": "\\\\\"", "name": "constant.character.escape.dcl" }]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "match": "\\b\\d+(\\.\\d+)?\\b", "name": "constant.numeric.dcl" }
+      ]
+    },
+    "widget": {
+      "patterns": [
+        {
+          "match": "\\b(dialog|boxed_column|boxed_row|column|row|edit_box|text|button|list_box|popup_list|radio_button|radio_column|radio_row|toggle|slider|image|image_button|button|spacer|paragraph|ok_cancel|ok_only|errtile|concatenation|icon_image)\\b",
+          "name": "support.class.widget.dcl"
+        },
+        {
+          "match": ":\\s*(dialog|boxed_column|boxed_row|column|row|edit_box|text|button|list_box|popup_list|radio_button|radio_column|radio_row|toggle|slider|image|image_button|spacer|paragraph|icon_image)\\b",
+          "name": "entity.name.type.widget.dcl"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "match": "\\b(key|label|value|width|height|fixed_width|fixed_height|alignment|edit_width|edit_limit|is_tab_stop|is_default|is_cancel|is_enabled|mnemonic|tabs|allow_accept|list|layout|format|action|initial_focus|is_bold|is_italic|children_alignment|spacer_width|spacer_height)\\b",
+          "name": "support.type.attribute.dcl"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "match": "\\b(true|false)\\b", "name": "constant.language.dcl" }
+      ]
+    },
+    "symbols": {
+      "patterns": [
+        { "match": "[A-Za-z_][A-Za-z0-9_\\-]*", "name": "variable.other.dcl" }
+      ]
+    }
+  }
+}

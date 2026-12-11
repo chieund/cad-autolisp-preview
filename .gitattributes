@@ -1,0 +1,8 @@
+# Normalise line endings in the repository so the project behaves the
+# same on Windows and Linux.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.vsix binary
+*.dxf text eol=lf

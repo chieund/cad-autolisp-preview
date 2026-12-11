@@ -1,0 +1,121 @@
+{
+  "name": "AutoLISP",
+  "scopeName": "source.autolisp",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#defun" },
+    { "include": "#numbers" },
+    { "include": "#quote" },
+    { "include": "#builtin-functions" },
+    { "include": "#constants" },
+    { "include": "#symbols" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "match": ";.*$",
+          "name": "comment.line.semicolon.autolisp"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.autolisp" }
+          },
+          "end": "\"",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.autolisp" }
+          },
+          "name": "string.quoted.double.autolisp",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.autolisp"
+            },
+            {
+              "match": "%%[0-9]{3}",
+              "name": "constant.character.special.autolisp"
+            }
+          ]
+        }
+      ]
+    },
+    "defun": {
+      "patterns": [
+        {
+          "match": "(\\()\\s*(defun-q|defun)(\\s+)([^\\s()\";]+)",
+          "captures": {
+            "1": { "name": "punctuation.section.expression.begin.autolisp" },
+            "2": { "name": "keyword.control.defun.autolisp" },
+            "4": { "name": "entity.name.function.autolisp" }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "(?<![\\w.*+\\-/])[-+]?(\\d+\\.?\\d*|\\.\\d+)([eE][-+]?\\d+)?",
+          "name": "constant.numeric.autolisp"
+        }
+      ]
+    },
+    "quote": {
+      "patterns": [
+        {
+          "match": "'",
+          "name": "keyword.operator.quote.autolisp"
+        },
+        {
+          "match": "`",
+          "name": "keyword.operator.quasiquote.autolisp"
+        },
+        {
+          "match": "(?<=[\\w)])\\.",
+          "name": "keyword.operator.cons.autolisp"
+        }
+      ]
+    },
+    "builtin-functions": {
+      "patterns": [
+        {
+          "match": "(?<=\\()\\s*(car|cdr|caar|cadr|cdar|cddr|caddr|cadddr|last|nth|length|append|reverse|member|assoc|subst|cons|list|mapcar|mapc|apply|lambda|progn|foreach|while|repeat|if|cond|and|or|not|null|atom|numberp|listp|stringp|boundp|eval|quote|setq|set|setvar|getvar|type|eq|equal|abs|sqrt|expt|exp|log|sin|cos|tan|atan|fix|float|rem|gcd|min|max|strcat|strlen|substr|strcase|atof|atoi|itoa|rtos|angtof|angtos|distof|trans|ssget|ssadd|ssdel|sslength|ssname|sssetfirst|entget|entmod|entmake|entdel|entnext|entlast|entsel|nentsel|nentselp|command|command-s|vl-cmdf|getpoint|getcorner|getdist|getreal|getint|getstring|getkword|initget|redraw|grtext|grread|vports|princ|prin1|print|prompt|terpri|write-line|write-char|read-line|read-char|open|close|findfile|vl-load-com|vl-position|vl-sort|vl-remove|vl-remove-if|vl-remove-if-not|vl-member-if|vl-every|vl-some|vl-symbol-value|vl-catch-all-apply|vl-catch-all-error-p|vl-catch-all-error-message|vl-filename-directory|vl-filename-base|vl-filename-extension|vl-file-size|vl-file-delete|vl-file-rename|vl-directory-files|vl-registry-read|vl-registry-write|vlax-ename->vla-object|vlax-vla-object->ename|vlax-get-property|vlax-put-property|vlax-invoke|vlax-invoke-method|vlax-get|vlax-put|vlax-for|vlax-curve-getstartpoint|vlax-curve-getendpoint|vla-get|vla-put|vla-remove)\\b",
+          "name": "support.function.builtin.autolisp"
+        },
+        {
+          "match": "(?<=\\()\\s*(command|command-s|vl-cmdf)\\b",
+          "name": "support.function.command.autolisp"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "match": "\\b(nil|T|pi)\\b",
+          "name": "constant.language.autolisp"
+        },
+        {
+          "match": "\\b(INT|REAL|STR|SYM|LIST|ENAME|PICKSET|SUBR|EXSUBR|FILE|PAGETAB)\\b",
+          "name": "constant.other.type.autolisp"
+        }
+      ]
+    },
+    "symbols": {
+      "patterns": [
+        {
+          "match": "\\*[A-Za-z0-9_\\-]+\\*",
+          "name": "variable.other.global.autolisp"
+        },
+        {
+          "match": "[A-Za-z_+\\-/<>=!?$%&~^:][A-Za-z0-9_*+\\-/<>=!?$%&~^:]*",
+          "name": "variable.other.autolisp"
+        }
+      ]
+    }
+  }
+}
